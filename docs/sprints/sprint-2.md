@@ -43,31 +43,74 @@ Após a Sprint Review, foi decidido uma mudança de escopo e projeto. A mudança
 
 ## 5. Escopo da sprint
 
+> **Fechamento retroativo.** As seções 5.2, 5.3, 6 e 8 ficaram com "A preencher" no marco da entrega (achado A2 da avaliação da Entrega 6). Foram preenchidas em 30/11/2026 por Bernardo Vieira de Souza (Scrum Master), com base nas issues, nos PRs da `entrega-6` e nas fichas de métricas. O que aconteceu depois de 01/10 está marcado como posterior.
+
 ### 5.1 Issues planejadas
 
 Ver seção 2.
 
 ### 5.2 Issues concluídas
 
-A preencher ao longo da sprint.
+| Issue | Entrega | PR |
+|---|---|---|
+| #97 Docker Compose com back-end e front-end | Aplicação completa sobe com um comando | #98 |
+| #87 Revisar o CI | Build do back-end e do front-end no CI | #99 |
+| #101 Cadastro de usuários | Cadastro com senha em hash | #102 |
+| #104 Login com JWT | Login, emissão e validação do token | #105 |
+| #103 Remodelar o banco e o back-end | Fluxo de artigo virou projeto; listagem e detalhe públicos na API; submissão autenticada com autor vindo do token | #107 |
+| #85 Planejamento da Sprint 2 | Este documento (seções 1 a 4) | #108 |
+| #106 Páginas de Login, Cadastro e Header | Páginas no front-end e formulário de submissão adaptado | #109 |
+| #86 Testes das novas features | Testes de unidade e HTTP com banco real (cadastro, login, publicação) e testes do front-end | #110 |
+| #89 Registro de riscos | Revisão dos riscos e R08 a R11 | #115 |
+| #88 Métricas da Sprint 2 | Fichas M-01 a M-08 | #119 |
+| #90, #91, #92, #93 e #95 README | Execução e testes, estado atual, métricas e contribuições | #114, #116, #118 e #120 |
+| #96 Release | Tag `v0.2.0` no merge da `entrega-6` (PR #121) | — |
+
+A #106 foi fechada às 15h36 de 01/10, antes de o build do PR #109 ser corrigido (dependência `react-router-dom`, commit `a7e5037`). A entrega só ficou integrada com o merge do #109.
 
 ### 5.3 Issues parciais ou replanejadas
 
-A preencher ao longo da sprint.
+| Issue | Situação no marco | O que aconteceu depois |
+|---|---|---|
+| #94 Padrões de projeto | Não feita. Nenhum padrão OO foi documentado na sprint (R10). | Fechada em 23/10, na Sprint 3, com o `docs/PADROES-DE-PROJETO.md` e a reengenharia do armazenamento (#131, PR #147). |
+| #100 Credenciais no GitHub Secrets | Não feita. Senha do MongoDB e segredo do JWT fixos (R08). | Fechada em 22/10 sem resolver; as credenciais saíram do código no #156 (PR #158, 09/11). |
+| #20 Listagem pública | Parcial: listagem e detalhe só na API, dentro da #103. Sem tela. | Galeria e página de detalhes entregues nas Sprints 3 e 4. |
+| #19, #21 e #22 (PDF, busca e visualização) | Fora da sprint: escritas para artigos em PDF. | Fechadas como não planejadas em 10/11; substituídas pelo modelo de projetos (imagens, rota pública de leitura de imagens na Sprint 4). |
+
+Também ficou uma falha no que foi entregue: as rotas de atualizar e excluir conta exigiam login, mas não conferiam se a conta era do usuário logado (achado A3). Os testes de autorização da #173 (PR #183) mostraram a falha, corrigida no PR #176 (11/11).
 
 ## 6. Coleta das métricas
 
 ### 6.1 Valores observados ao final da Sprint 2
 
-A preencher ao longo da sprint.
+Valores de cada ficha em [`docs/metricas/`](../metricas/).
+
+| Métrica | Sprint 1 | Sprint 2 | Fonte |
+|---|---:|---:|---|
+| M-01 NCLOC | 1.055 | 1.933 (registrado 1.962; ver revisão na ficha) | `scripts/medir_ncloc.py` no commit `a7d0228` |
+| M-02 Maior complexidade ciclomática | 3–4 | 4 (`JwtAuthenticationFilter`) | Análise manual |
+| M-03 Cobertura de testes | 64,20% | 77,08% | JaCoCo e Vitest |
+| M-04 CBO interno total | 7 | 31 (27 classes) | Imports no commit `a7d0228` |
+| M-05 Taxa de retrabalho | ~29% a 40% | ~43% (3 de 7 PRs); 21% (3 de 14) contando todos os PRs da `entrega-6` | PRs #105, #107 e #109 |
+| M-06 Densidade de defeitos | 0,95/KLOC | 0,52/KLOC (1 defeito / 1,938 KLOC) | Defeitos registrados |
+| M-07 Variação de cronograma | 0 | -1 | Issues e marco |
+| M-08 Variação de escopo | 100% (1 de 1) | 50% (6 de 12) | Milestone Entrega 6 |
 
 ### 6.2 Comparação com o esperado
 
-A preencher ao longo da sprint.
+O baseline (entrega 3) definiu as fórmulas, mas não fixou valores esperados. Por isso a comparação é com a Sprint 1 e com o que a mudança de escopo fazia esperar:
+
+- **Tamanho e acoplamento (M-01, M-04) cresceram muito**, como era esperado: autenticação, contas e o novo modelo de projeto. O CBO passou de 7 para 31, mas a maior classe (`ProjetoService`, CBO 5) segue pequena.
+- **Complexidade (M-02) ficou estável**: mais classes, mas sem métodos com muitas decisões.
+- **Qualidade (M-03, M-06) melhorou**: cobertura de 64% para 77% e densidade de defeitos de 0,95 para 0,52/KLOC.
+- **Processo (M-05, M-07, M-08) piorou**: mais retrabalho, atraso e escopo funcional decidido depois da baseline. As três têm a mesma causa: a mudança de tema em 23/09, a oito dias do prazo.
 
 ### 6.3 Análise: planejado x executado
 
-A preencher ao longo da sprint.
+- **Planejado:** os 12 itens da baseline eram de suporte (planejamento, testes, CI, métricas, riscos, README e release). **Executado:** 11 deles foram entregues no marco; o #94 (padrões) não.
+- **Adicionado depois da baseline:** 6 itens (#97, #100, #101, #103, #104 e #106), todo o escopo funcional. 5 foram entregues; o #100 não.
+- **Não reestimado:** os itens novos entraram sem estimativa (seção 3). Isso, somado à concentração de trabalho em 01/10, explica o VC = -1 e o merge final só em 02/10.
+- **Lição para as próximas sprints:** fechar escopo e estimativa no início, e tratar os entregáveis exigidos pelo enunciado (como os padrões OO) como issues com responsável desde o planejamento. Na Sprint 3, a #94 e a arquitetura tiveram issue própria e foram entregues (R10 mitigado).
 
 ## 7. Contribuições individuais
 
@@ -83,9 +126,10 @@ Levantadas a partir dos commits e dos PRs da `entrega-6`, com dados até 01/10/2
 
 ## 8. Marco da sprint
 
-A preencher ao longo da sprint.
-
-- Release: `v0.2.0`
-- PR da entrega: `entrega-6 → main`
+- Release: [`v0.2.0`](https://github.com/IFSC-ES2/es2-2026_2-equipe-4/releases/tag/v0.2.0), no merge `0ee474a`.
+- PR da entrega: #121 (`entrega-6 → main`), aberto em 01/10 às 23h03 e integrado em 02/10 às 00h16, depois do prazo de 01/10. A release foi publicada em 02/10 às 13h41.
+- Entregue: cadastro, login com JWT, submissão autenticada com autor vindo do token, listagem e detalhe públicos pela API, páginas de Login, Cadastro e submissão, Docker Compose completo e CI com build e testes.
+- Limitações no marco: sem tela pública de listagem e busca; sem padrões OO documentados; credenciais fixas na configuração; contas sem verificação de dono; upload sem validação de tipo e sem rota de leitura de imagem.
+- Pendências levadas adiante: #94, #100, #20 (tela) e #19, #21 e #22 (reescrever para o novo modelo). A situação de cada uma está na seção 5.3.
 
 Relacionado: [`BASELINE.md`](../BASELINE.md) / [`ESTIMATIVAS.md`](../ESTIMATIVAS.md) / [`riscos.md`](../riscos.md) / [`fluxo-de-trabalho.md`](../fluxo-de-trabalho.md) / [`sprint-1.md`](sprint-1.md) / issue #85

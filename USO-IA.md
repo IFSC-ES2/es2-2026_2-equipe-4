@@ -396,3 +396,9 @@ Validação: Leitura e pequenas correções feitas
   Uso: Apoio na atualização da release candidate, da retrospectiva e do README e no levantamento da contribuição individual da Entrega 9 (#215).
   Artefatos: docs/entregas/release-candidate.md, docs/RETROSPECTIVA.md e README.md
   Validação: PRs, autores, revisores e issues conferidos no GitHub, comportamento da galeria conferido no código
+
+- Data: 30/11/2026
+  Ferramenta: Claude
+  Uso: Apoio na recuperação da Entrega 6: fechamento retroativo da Sprint 2, revisão da M-01 com script de contagem, conferência da M-04, responsáveis dos riscos e remoção dos restos do modelo de artigos.
+  Artefatos: docs/entregas/recuperacao-entrega-6.md, docs/sprints/sprint-2.md, docs/riscos.md, docs/metricas/M-01.md, docs/metricas/M-04.md, scripts/medir_ncloc.py, ConfiguracaoController.java, WebConfig.java e src/backend/docs/rotas_padroes_da_api.md
+  Validação: O script reproduziu as linhas totais e em branco registradas na Sprint 2 no commit a7d0228; issues, PRs e datas conferidos no GitHub; backend compilado; script conferido com os valores registrados nas Sprints 1 a 5; responsáveis dos riscos propostos pelo Scrum Master, a confirmar pela equipe na revisão do PR
