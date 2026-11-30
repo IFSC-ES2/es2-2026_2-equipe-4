@@ -49,7 +49,7 @@ O principal valor do sistema está em facilitar a disponibilização dos trabalh
 
 - O projeto deve possuir escopo compatível com o período disponível no semestre.
 - O MVP será inicialmente restrito ao contexto do IFSC — Campus São José.
-- O sistema não terá, nesta etapa, autenticação ou controle de perfis de usuário.
+- O sistema não terá, nesta etapa, autenticação ou controle de perfis de usuário. *(Revisto na Sprint 2: cadastro e login com JWT entraram no MVP; a publicação exige usuário autenticado e a consulta é pública. Ver [ADR-0005](adr/ADR-0005.md).)*
 - Não será implementado inicialmente um fluxo simples ou completo de revisão, aprovação ou rejeição de artigos.
 - O armazenamento e a busca deverão utilizar soluções compatíveis com a complexidade do MVP.
 - Decisões arquiteturais poderão ser revistas durante o desenvolvimento e registradas por meio de novas ADRs.
@@ -91,7 +91,7 @@ O MVP deverá contemplar:
 
 Nesta primeira versão, não fazem parte do escopo:
 
-- cadastro e autenticação de usuários;
+- cadastro e autenticação de usuários *(entraram no MVP na Sprint 2; ver [ADR-0005](adr/ADR-0005.md))*;
 - perfis distintos de aluno, professor, administrador ou revisor;
 - controle de acesso baseado em papéis;
 - fluxo simples ou completo de revisão, aprovação ou rejeição de artigos;
@@ -114,7 +114,7 @@ Nesta primeira versão, não fazem parte do escopo:
 
 O MVP concentra o desenvolvimento no fluxo principal do produto: cadastrar, armazenar, localizar e consultar artigos acadêmicos.
 
-Funcionalidades como autenticação, controle de acesso, revisão por pares, revisão editorial, notificações e mecanismos avançados de busca aumentariam significativamente a complexidade do sistema e não são necessárias para validar a proposta principal nesta etapa.
+Funcionalidades como autenticação, controle de acesso, revisão por pares, revisão editorial, notificações e mecanismos avançados de busca aumentariam significativamente a complexidade do sistema e não são necessárias para validar a proposta principal nesta etapa. *(Autenticação e controle de acesso pelo dono entraram no MVP a partir da Sprint 2; revisão, notificações e busca avançada continuam fora.)*
 
 Esse recorte permite que a equipe desenvolva uma versão funcional dentro do semestre e mantenha uma base que possa ser expandida posteriormente.
 

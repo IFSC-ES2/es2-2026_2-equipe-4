@@ -1,5 +1,12 @@
 # Registro da Abordagem de Estimativa
 
+> **Nota de contexto (30/11/2026):** as estimativas abaixo são das issues #17, #18 e #20,
+> escritas para o MVP de artigos. Depois da mudança para a vitrine de projetos
+> ([ADR-0004](adr/ADR-0004.md)), os itens novos da Sprint 2 (#97, #101, #103, #104 e #106)
+> não passaram por votação. A [Sprint 2](sprints/sprint-2.md) (seção 3) registra só a
+> comparação com a âncora #20, e a seção 6.3 aponta a falta de reestimativa como uma das
+> causas do atraso.
+
 ## 1. Técnica utilizada
 
 A equipe adotou **t-shirt sizing**, conduzida por **enquete com voto individual**: cada integrante escolheu um tamanho para cada item sem ver a escolha dos demais, e o tamanho registrado é o mais votado.
