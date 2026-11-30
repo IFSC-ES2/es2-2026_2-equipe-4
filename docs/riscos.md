@@ -218,3 +218,7 @@ Correções de registros anteriores:
   No marco da Entrega 6 já havia testes HTTP de cadastro, login e publicação com banco real.
 - **R10:** mitigado na Sprint 3 (#94 fechada em 23/10, `docs/PADROES-DE-PROJETO.md`,
   ADRs 0004 a 0007 e reengenharia #131). Fica em monitoramento.
+- **R06:** o servidor passou a validar o tipo real do arquivo pelos primeiros bytes (PNG, JPEG,
+  WEBP, GIF e AVIF) e a gravar o tipo detectado. Falta o backup do volume do MongoDB.
+- **R14:** em 30/11/2026, o ruleset da `entrega-*` exige os 8 checks do CI, incluindo os builds e
+  o Docker (conferido pela API do GitHub). A proteção da `main` segue sem confirmação.

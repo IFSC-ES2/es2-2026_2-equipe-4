@@ -24,6 +24,9 @@ Nada aqui é apresentado como entregue dentro do prazo da Entrega 6. Tudo que é
 | A9 — métricas sem fonte nem corte | M-01 sem commit de corte; M-01 (1.962) e M-06 (1,938 KLOC) divergiam | Criado o [`scripts/medir_ncloc.py`](../../scripts/medir_ncloc.py), que mede o NCLOC em qualquer commit. No corte `a7d0228`, arquivos, linhas totais e linhas em branco batem com o registrado; os comentários eram 33, não 4. O NCLOC correto é **1.933**; no merge `0ee474a` é 1.939, próximo do valor da M-06. O script também foi conferido nos cortes das Sprints 1, 3, 4 e 5 (diferenças de 1 a 2 linhas). A revisão está na [M-01](../metricas/M-01.md), sem apagar o valor original. A [M-04](../metricas/M-04.md) foi conferida no mesmo commit (CBO 31 confirmado) e ganhou o comando de conferência. |
 | A10 — riscos sem responsável | R02 e R03 com `[Nome do integrante]`; R08 a R14 com "A definir"; R05 e R10 desatualizados | Responsáveis propostos pelo papel de cada integrante e registrados na seção 8 de [`riscos.md`](../riscos.md), com confirmação da equipe na revisão do PR. R05 e R10 corrigidos. |
 | A14 — restos do modelo de artigos no código | `"Artigos API"` em `ConfiguracaoController.java`; bloco comentado `ifsc.edu.artigos` em `WebConfig.java`; `spring.application.name=artigos` na documentação da API | `/info` passa a responder `"PublicaIFSC API"`; bloco comentado removido; documentação da API atualizada. |
+| A12 — documentação desatualizada | DoD citava a `entrega-2`; fluxo de trabalho citava a `entrega-4` e "3 checks"; guias de rota divergiam (`/auth/` × `/auth/status`, "todas as rotas protegidas" × GETs públicos) e citavam página de teste removida | DoD e fluxo de trabalho valem para qualquer `entrega-N`; o fluxo lista os 8 checks do CI e registra que o ruleset da `entrega-*` exige os 8 (conferido pela API em 30/11). Guias de rota alinhados ao código: rotas públicas, `403` para conta de outro usuário, formato de erro e `JWT_SECRET` obrigatório. |
+| A1 / A14 — artefatos de definição do produto | Inception, qualidade e estimativas ainda descreviam o MVP de artigos/PDF sem login | Notas na Inception junto das frases sobre autenticação, aviso de escopo no `qualidade.md` e nota no `ESTIMATIVAS.md` dizendo que os itens da Sprint 2 não foram reestimados. |
+| A5 — upload sem política de tipo | O servidor gravava qualquer arquivo não vazio, com o tipo declarado pelo cliente | O `ArmazenamentoArquivoService` reconhece o formato pelos primeiros bytes (PNG, JPEG, WEBP, GIF e AVIF, os mesmos do front-end), rejeita o resto com `400` e grava o tipo detectado, não o declarado. Testes de unidade cobrem a rejeição e a detecção. |
 
 ## 2. Feito nas sprints seguintes
 
@@ -49,9 +52,11 @@ trabalho meu.
 
 ## 3. O que continua pendente
 
-- **R06:** validação do tipo real do arquivo no servidor e backup do volume do MongoDB.
-- **R14:** builds e Docker como checks obrigatórios. Depende de permissão administrativa no
-  repositório.
+- **R06:** backup do volume do MongoDB. A validação do tipo foi feita nesta recuperação.
+- **A5 (restante):** os ids de imagem enviados nos metadados não são conferidos (existência e
+  dono), e uploads não usados não são apagados se a gravação do projeto falhar.
+- **R14:** a proteção da `main` não pôde ser conferida, porque exige permissão de
+  administrador. O ruleset da `entrega-*` já exige os 8 checks.
 
 ## 4. Como conferir
 
