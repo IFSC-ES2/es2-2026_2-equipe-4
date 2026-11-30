@@ -5,7 +5,7 @@ Um item do backlog será considerado **concluído** somente quando todas as cond
 - [ ] A implementação ou documentação prevista na issue foi concluída.
 - [ ] Os critérios de aceitação registrados na issue foram atendidos.
 - [ ] As alterações estão versionadas no repositório.
-- [ ] O desenvolvimento foi realizado em branch própria, criada a partir da `entrega-2`.
+- [ ] O desenvolvimento foi realizado em branch própria, criada a partir da `entrega-N` da etapa em andamento.
 - [ ] A alteração foi submetida por Pull Request.
 - [ ] O Pull Request está vinculado à issue correspondente.
 - [ ] Pelo menos um integrante diferente do autor revisou e aprovou o Pull Request.
