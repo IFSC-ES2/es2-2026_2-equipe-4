@@ -14,13 +14,14 @@ Todas as notas numéricas estão em escala de **0 a 10**.
 | Entrega 6 - Sprint 2               |   10 |      4,2 |     6,3 |     7,4 |           7,0 |   8,1 |
 | Entrega 7 - Sprint 3               |   10 |      7,5 |     7,8 |     7,5 |           7,8 |   7,1 |
 | Entrega 8 - Sprint 4               |   10 |      8,1 |     7,6 |     8,3 |           7,9 |   8,1 |
+| Entrega 9 - Release Candidate      |   10 |      8,8 |     7,9 |     9,0 |           8,3 |   8,8 |
 
 ## Nota Parcial
 
 | Integrante | Nota parcial |
 |---|---:|
-| Bernardo Vieira de Souza | **7,4 / 10** |
+| Bernardo Vieira de Souza | **7,6 / 10** |
 | Gabriel Ferreira de Souza da Silva | **7,8 / 10** |
-| Juliano Tavares da Silva | **8,1 / 10** |
+| Juliano Tavares da Silva | **8,2 / 10** |
 | Marcos Júnior Lemes Ferreira | **8,0 / 10** |
-| Pedro Henrique Bernhardt Valete | **8,2 / 10** |
+| Pedro Henrique Bernhardt Valete | **8,3 / 10** |
