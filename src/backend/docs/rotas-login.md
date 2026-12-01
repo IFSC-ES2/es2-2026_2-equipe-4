@@ -70,20 +70,26 @@ E-mail já cadastrado retorna `409`; campos inválidos retornam `400`.
 
 ### `PUT /api/v1/users/createAccount/0.0.1/atualizar`
 
-Atualiza os dados da conta identificada pelo e-mail. Envie `nome`, `email` e `password` conforme as mesmas validações da criação. Retorna `200` em sucesso e `404` quando a conta não existe.
+Exige token. Atualiza o nome e a senha da conta do usuário autenticado. Envie `nome`, `email` e `password` conforme as mesmas validações da criação; o `email` precisa ser o mesmo do token. Retorna `200` em sucesso, `403` quando o e-mail é de outra conta e `404` quando a conta não existe.
 
 ### `DELETE /api/v1/users/createAccount/0.0.1/delete/{id}`
 
-Remove uma conta pelo identificador. Retorna `204` sem corpo em sucesso ou `404` se não existir.
+Exige token. Remove a conta pelo identificador, desde que seja a do usuário autenticado. Retorna `204` sem corpo em sucesso e `403` quando o identificador é de outra conta.
 
 ## Erros comuns
 
-As respostas de erro incluem `status`, `erro` e `path`. Códigos usados: `400` para corpo/validação inválidos, `401` para autenticação ausente ou inválida, `404` para recurso inexistente, `405` para método não permitido, `409` para e-mail duplicado e `500` para falha inesperada no servidor.
+As respostas de erro incluem `status`, `erro` e `path`. Códigos usados: `400` para corpo/validação inválidos, `401` para autenticação ausente ou inválida, `403` para operação em conta de outro usuário, `404` para recurso inexistente, `405` para método não permitido, `409` para e-mail duplicado, `413` para imagem acima de 5 MB e `500` para falha inesperada no servidor.
+
+Exceção conhecida: o `401` de token ausente ou inválido é gerado pelo filtro de segurança e usa `caminho` no lugar de `path`; o `404` de rota inexistente também usa `caminho`. A unificação está no risco R09.
 
 ## Configuração do JWT
 
-Em `application.properties`, `app.jwt.secret` define o segredo de assinatura e `app.jwt.expiration-ms` define a duração em milissegundos (padrão: 3.600.000 ms, uma hora). A aplicação aceita sobrescrita pelas variáveis `JWT_SECRET` e `JWT_EXPIRATION_MS`. O segredo precisa ter pelo menos 32 bytes para HS256. Em ambiente publicado, configure um segredo privado por variável de ambiente.
+Em `application.properties`, `app.jwt.secret` vem da variável `JWT_SECRET`, obrigatória e sem valor padrão; `app.jwt.expiration-ms` define a duração em milissegundos (padrão: 3.600.000 ms, uma hora), com sobrescrita por `JWT_EXPIRATION_MS`. O segredo precisa ter pelo menos 32 bytes para HS256. Em ambiente publicado, configure um segredo privado por variável de ambiente.
 
 ## Teste manual
 
-Abra `testes-manuais-python/teste-sistema-de-login.html` no navegador com a API local em execução. O formulário cria conta e entra usando estas rotas. A página verifica a API a cada 10 segundos e permite informar o endereço base da API no campo exibido no topo (por exemplo, `http://localhost:8080`); a escolha fica salva no navegador.
+A página de teste em `testes-manuais-python/` foi removida do repositório. Para testar à mão, use as páginas de Cadastro e Login do front-end ou `curl`:
+
+```
+curl -X POST http://localhost:8080/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"ana@example.com","password":"senha123"}'
+```

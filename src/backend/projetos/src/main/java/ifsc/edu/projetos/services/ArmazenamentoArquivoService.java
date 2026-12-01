@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Optional;
 
 @Service
@@ -29,15 +30,26 @@ public class ArmazenamentoArquivoService {
         }
 
         try {
+            byte[] cabecalho;
+            try (InputStream entrada = arquivo.getInputStream()) {
+                cabecalho = entrada.readNBytes(12);
+            }
+            // O tipo vem do conteúdo do arquivo, não do Content-Type declarado pelo cliente
+            String tipo = tipoDaImagem(cabecalho);
+            if (tipo == null) {
+                throw new IllegalArgumentException(
+                        "Formato de imagem não aceito. Envie PNG, JPEG, WEBP, GIF ou AVIF.");
+            }
+
             String nomeOriginal = arquivo.getOriginalFilename();
             Document metadata = new Document();
-            metadata.put("contentType", arquivo.getContentType());
+            metadata.put("contentType", tipo);
             metadata.put("size", arquivo.getSize());
 
             ObjectId fileId = gridFsTemplate.store(
                     arquivo.getInputStream(),
                     nomeOriginal,
-                    arquivo.getContentType(),
+                    tipo,
                     metadata
             );
 
@@ -51,6 +63,28 @@ public class ArmazenamentoArquivoService {
         } catch (IOException e) {
             throw new RuntimeException("Erro ao salvar arquivo: " + e.getMessage(), e);
         }
+    }
+
+    // Reconhece pelos primeiros bytes os mesmos formatos aceitos pelo front-end; null se não for um deles
+    static String tipoDaImagem(byte[] c) {
+        if (comecaCom(c, 0, 0x89, 'P', 'N', 'G')) return "image/png";
+        if (comecaCom(c, 0, 0xFF, 0xD8, 0xFF)) return "image/jpeg";
+        if (comecaCom(c, 0, 'G', 'I', 'F', '8')) return "image/gif";
+        if (comecaCom(c, 0, 'R', 'I', 'F', 'F') && comecaCom(c, 8, 'W', 'E', 'B', 'P')) return "image/webp";
+        if (comecaCom(c, 4, 'f', 't', 'y', 'p', 'a', 'v', 'i')) return "image/avif"; // marcas avif e avis
+        return null;
+    }
+
+    private static boolean comecaCom(byte[] conteudo, int posicao, int... esperado) {
+        if (conteudo.length < posicao + esperado.length) {
+            return false;
+        }
+        for (int i = 0; i < esperado.length; i++) {
+            if ((conteudo[posicao + i] & 0xFF) != esperado[i]) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public void removerArquivo(String id) {

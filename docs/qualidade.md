@@ -2,6 +2,13 @@
 
 Este documento define os atributos de qualidade prioritários do MVP do projeto, relaciona-os aos riscos já registrados em [`docs/riscos.md`](riscos.md) e estabelece o escopo preliminar de avaliação de qualidade, com base no modelo ISO/IEC 25010.
 
+> **Atualização de escopo (30/11/2026):** as seções 1 a 3 foram escritas para o MVP de
+> artigos em PDF, antes da mudança da Sprint 2 ([ADR-0004](adr/ADR-0004.md)). Os atributos
+> continuam válidos, lidos assim: "artigo" passa a ser "projeto"; "arquivo PDF" passa a ser
+> "imagem do projeto"; login e controle de acesso pelo dono fazem parte do MVP
+> ([ADR-0005](adr/ADR-0005.md)), e o React foi adotado ([ADR-0003](adr/ADR-0003.md)). As
+> seções 4 e 5 registram a qualidade do produto atual.
+
 ---
 
 ## 1. Atributos de qualidade prioritários (Item 6)

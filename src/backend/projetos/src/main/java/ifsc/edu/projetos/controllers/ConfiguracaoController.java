@@ -35,7 +35,7 @@ public class ConfiguracaoController {
     @GetMapping("/info")
     public ResponseEntity<Map<String, Object>> info() {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("aplicacao", "Artigos API");
+        body.put("aplicacao", "PublicaIFSC API");
         body.put("versao", "1.0.0");
         body.put("ambiente", "development");
         return ResponseEntity.ok(body);

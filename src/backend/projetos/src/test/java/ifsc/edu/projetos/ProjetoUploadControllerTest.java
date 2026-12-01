@@ -58,7 +58,7 @@ class ProjetoUploadControllerTest {
     @Test
     void uploadValidoMantemStatus201ECamposDaResposta() throws Exception {
         MockMultipartFile arquivo = new MockMultipartFile(
-                "arquivo", "imagem.png", "image/png", new byte[]{1, 2, 3});
+                "arquivo", "imagem.png", "image/png", new byte[]{(byte) 0x89, 'P', 'N', 'G'});
         ObjectId id = new ObjectId();
         when(gridFsTemplate.store(any(InputStream.class), eq("imagem.png"),
                 eq("image/png"), any(Document.class))).thenReturn(id);
@@ -68,7 +68,7 @@ class ProjetoUploadControllerTest {
                 .andExpect(jsonPath("$.id").value(id.toHexString()))
                 .andExpect(jsonPath("$.nomeOriginal").value("imagem.png"))
                 .andExpect(jsonPath("$.caminhoArmazenado").value(id.toHexString()))
-                .andExpect(jsonPath("$.tamanhoBytes").value(3))
+                .andExpect(jsonPath("$.tamanhoBytes").value(4))
                 .andExpect(jsonPath("$.mensagem").value("Arquivo salvo com sucesso"));
     }
 
@@ -87,7 +87,7 @@ class ProjetoUploadControllerTest {
     @Test
     void falhaDoBancoRetornaErro500SemIdDeUpload() throws Exception {
         MockMultipartFile arquivo = new MockMultipartFile(
-                "arquivo", "imagem.png", "image/png", new byte[]{1});
+                "arquivo", "imagem.png", "image/png", new byte[]{(byte) 0x89, 'P', 'N', 'G'});
         DataAccessResourceFailureException falha =
                 new DataAccessResourceFailureException("armazenamento indisponível");
         when(gridFsTemplate.store(any(InputStream.class), anyString(),

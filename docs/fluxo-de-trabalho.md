@@ -8,8 +8,8 @@ aqui estão aplicadas no repositório.
 O repositório trabalha em duas camadas de branch
 
 **Branch da entrega.** Cada etapa é desenvolvida em uma ramificação própria, nomeada
-`entrega-N`. O desenvolvimento desta etapa ocorre obrigatoriamente na **`entrega-4`**, criada
-a partir da `main`.
+`entrega-N`, em que N é o número da entrega. O desenvolvimento de cada etapa ocorre
+obrigatoriamente na sua `entrega-N`, criada a partir da `main`.
 
 **Branches de trabalho.** Cada issue é desenvolvida em uma branch própria, criada a partir da
 `entrega-N` e integrada de volta a ela por pull request. O padrão de nomenclatura é
@@ -65,15 +65,23 @@ O template também exige a vinculação à issue correspondente.
 O pipeline de CI está construído em `.github/workflows/ci.yml` e dispara
 automaticamente a cada pull request destinado à `main` ou a qualquer branch `entrega-*`.
 
-Três verificações rodam em paralelo, todas configuradas como **obrigatórias**:
+Oito verificações rodam em paralelo:
 
 | Check | O que verifica |
 |---|---|
 | `Documentos obrigatórios` | presença de `README.md`, `USO-IA.md`, `docs/inception.md` e `docs/dod.md` |
 | `Links internos` | links relativos dos arquivos Markdown apontam para arquivos existentes |
 | `Lint Markdown` | Markdown sintaticamente quebrado: link invertido, link vazio, âncora inexistente, referência não definida e numeração de lista divergente da renderizada |
+| `Backend (Spring Boot + Gradle)` | testes do back-end com MongoDB |
+| `Frontend (React + Vitest)` | ESLint sem avisos e testes do front-end |
+| `Backend (Build)` | compilação do back-end |
+| `Frontend (Build)` | build de produção do front-end |
+| `Docker (Compose)` | sobe o `docker-compose.yml` com o `.env.example` e confere se a API responde |
 
-Enquanto os três não concluírem com sucesso, o merge fica bloqueado.
+Os três primeiros foram os checks da Entrega 4; os testes entraram na Sprint 1, os builds na
+Sprint 2 e o Docker na Sprint 4. Em 30/11/2026, o ruleset das branches `entrega-*` exige os
+oito (conferido pela API do GitHub). Enquanto algum não concluir com sucesso, o merge fica
+bloqueado.
 
 ### Detalhamento do CI mínimo
 
@@ -98,5 +106,8 @@ professor, que a equipe não deve reformatar.
 
 | Alvo | Mecanismo | O que impõe |
 |---|---|---|
-| `entrega-*` | Ruleset | alteração somente por pull request / 1 aprovação / 3 checks obrigatórios |
-| `main` | Proteção de branch | alteração somente por pull request / 1 aprovação / 3 checks obrigatórios |
+| `entrega-*` | Ruleset | alteração somente por pull request / 1 aprovação / 8 checks obrigatórios |
+| `main` | Proteção de branch | alteração somente por pull request / 1 aprovação / checks obrigatórios (na avaliação da Entrega 6 eram 5: os três documentais e os testes do back-end e do front-end) |
+
+A proteção da `main` não pôde ser conferida de novo em 30/11/2026, porque a consulta exige
+permissão de administrador.

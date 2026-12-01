@@ -123,7 +123,7 @@ curl -X GET http://localhost:8080/api/v1/status
 @GetMapping("/info")
 public ResponseEntity<Map<String, Object>> info() {
     Map<String, Object> body = new LinkedHashMap<>();
-    body.put("aplicacao", "Artigos API");
+    body.put("aplicacao", "PublicaIFSC API");
     body.put("versao", "1.0.0");
     body.put("ambiente", "development");
 
@@ -141,7 +141,7 @@ curl -X GET http://localhost:8080/api/v1/info
 
 ```
 {
-    "aplicacao": "Artigos API",
+    "aplicacao": "PublicaIFSC API",
     "versao": "1.0.0",
     "ambiente": "development"
 }
@@ -180,7 +180,7 @@ curl -X GET http://localhost:8080/api/v1/nao-existe
 
 ```
 # Nome da aplicação
-spring.application.name=artigos
+spring.application.name=projetos
 
 # Porta da API
 server.port=8080
@@ -197,7 +197,7 @@ spring.web.resources.add-mappings=false
 
  | Configuração | Valor | Descrição |
 | --- | --- | --- |
-| `spring.application.name` | `artigos` | Nome da aplicação |
+| `spring.application.name` | `projetos` | Nome da aplicação |
 | `server.port` | `8080` | Porta utilizada pelo servidor |
 | `server.servlet.context-path` | `/api/v1` | Prefixo padrão das rotas |
 | `spring.mvc.throw-exception-if-no-handler-found` | `true` | Permite tratar requisições sem handler |

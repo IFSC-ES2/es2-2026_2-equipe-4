@@ -7,8 +7,8 @@ Este documento apresenta os riscos identificados para o projeto, suas probabilid
 | ID | Risco | Descrição | Causa | Consequência / Impacto Esperado | Probabilidade | Impacto | Prioridade | Estratégia de Mitigação | Responsável |
 |----|-------|-----------|-------|----------------------------------|:---:|:---:|:---:|--------------------------|-------------|
 | R01 | Escopo muito pequeno do MVP | As funcionalidades definidas no MVP podem ser simples demais. O escopo inicial foi pensado para ser prático e rápido de desenvolver, sem muita complexidade. | O escopo do MVP pode ser desenvolvido de forma muito rápida após as configurações iniciais. | Necessidade de adicionar novas features para complementar o projeto. | Média | Alto | Alta | Manter o documento de escopo do MVP como referência única. Qualquer nova funcionalidade deve passar por uma avaliação formal antes de ser aceita. | Marcos Júnior |
-| R02 | Subestimação do tempo de entrega de cada feature | Devido à complexidade de algumas ferramentas, determinadas funcionalidades podem não ser desenvolvidas a tempo ou serem entregues sem os devidos testes. | Algumas ferramentas ou bibliotecas podem ter sua complexidade subestimada. | Comprometimento do cronograma geral e possível perda de nota por atraso na entrega. | Média | Alto | Alta | Estimar as tarefas em conjunto e adicionar uma margem de segurança ao cronograma. | [Nome do integrante] |
-| R03 | Sobrecarga ou indisponibilidade de integrante da equipe | Um ou mais membros da equipe podem ficar impossibilitados de contribuir, por motivos pessoais, acadêmicos ou profissionais, durante determinado período. | Tarefas ou conhecimentos concentrados em poucas pessoas. | Perda de conhecimento sobre partes do sistema e possível atraso no desenvolvimento. | Baixa | Alto | Média | Documentar decisões técnicas e distribuir o conhecimento entre os integrantes. | [Nome do integrante] |
+| R02 | Subestimação do tempo de entrega de cada feature | Devido à complexidade de algumas ferramentas, determinadas funcionalidades podem não ser desenvolvidas a tempo ou serem entregues sem os devidos testes. | Algumas ferramentas ou bibliotecas podem ter sua complexidade subestimada. | Comprometimento do cronograma geral e possível perda de nota por atraso na entrega. | Média | Alto | Alta | Estimar as tarefas em conjunto e adicionar uma margem de segurança ao cronograma. | Bernardo Vieira |
+| R03 | Sobrecarga ou indisponibilidade de integrante da equipe | Um ou mais membros da equipe podem ficar impossibilitados de contribuir, por motivos pessoais, acadêmicos ou profissionais, durante determinado período. | Tarefas ou conhecimentos concentrados em poucas pessoas. | Perda de conhecimento sobre partes do sistema e possível atraso no desenvolvimento. | Baixa | Alto | Média | Documentar decisões técnicas e distribuir o conhecimento entre os integrantes. | Bernardo Vieira |
 | R04 | Dificuldade técnica com Spring Boot, MongoDB e demais tecnologias escolhidas | A equipe pode enfrentar dificuldades de aprendizado ou implementação utilizando Java, Spring Boot e MongoDB, por serem tecnologias pouco dominadas por parte do grupo. | Curva de aprendizado dos frameworks e falta de experiência prévia de alguns integrantes com Spring e outras tecnologias. | Atraso na implementação de funcionalidades e desenvolvimento de código com baixa qualidade ou manutenibilidade. | Média | Médio | Média | Reservar tempo para estudo direcionado das tecnologias nas primeiras sprints e utilizar projetos anteriores como referência. | Pedro Valete |
 | R05 | Falhas na revisão por pares | O fluxo central do sistema (submissão → armazenamento -> disponibilidade) pode apresentar bugs ou inconsistências de estado. | Complexidade da lógica de negócio e possíveis falhas na implementação do fluxo. | A funcionalidade principal do sistema pode não funcionar corretamente, comprometendo a entrega. | Média | Alto | Alta | Escrever testes automatizados focados nesse fluxo e validar o funcionamento com casos de uso reais antes de cada entrega. | Juliano Tavares |
 | R06 | Perda ou corrupção de arquivos PDF armazenados | Arquivos de artigos submetidos podem ser perdidos, corrompidos ou associados ao artigo ou autor errado. | Falta de validação no upload e ausência de backup do armazenamento local. | Perda de dados de submissões e prejuízo à credibilidade do sistema. | Baixa | Médio | Baixa | Validar tipo e tamanho do arquivo no upload e manter backups periódicos durante o desenvolvimento e os testes. | Pedro Valete |
@@ -109,10 +109,10 @@ A equipe pretende realizar o acompanhamento dos riscos por meio das seguintes a�
 
 | ID | Risco | Probabilidade / Impacto | Prioridade | Mitigação | Responsável |
 |----|-------|:---:|:---:|-----------|-------------|
-| R08 | **Credenciais no repositório:** senha do MongoDB (`admin123`) no compose, no `application.properties`, no README e em scripts, e segredo do JWT com valor padrão fixo. O repositório é público. | Alta / Médio | Alta | Concluir a #100 (`.env` e GitHub Secrets), trocar a senha e exigir o `JWT_SECRET` por variável de ambiente. | A definir |
-| R09 | **Divergência de contrato entre front-end e back-end:** o modelo e as rotas do projeto mudaram sem contrato escrito; entre os PRs #107 e #109 o formulário ficou incompatível com a API. | Média / Médio | Média | Documentar o contrato (campos, rotas e erros) e avisar o front-end a cada mudança de modelo. | A definir |
-| R10 | **Padrões de projeto OO sem issue:** o enunciado da entrega 6 prevê padrões justificados e nenhuma issue do milestone os cobre. | Alta / Alto | Alta | Abrir a issue, escolher os padrões a partir de problemas reais do código e documentar com ADR. | A definir |
-| R11 | **Vulnerabilidade em dependência:** o `npm audit` acusa 1 alta em `brace-expansion` (só ferramentas de desenvolvimento). | Baixa / Baixo | Baixa | `npm audit fix` em issue pequena, com build e testes antes do merge. | A definir |
+| R08 | **Credenciais no repositório:** senha do MongoDB (`admin123`) no compose, no `application.properties`, no README e em scripts, e segredo do JWT com valor padrão fixo. O repositório é público. | Alta / Médio | Alta | Concluir a #100 (`.env` e GitHub Secrets), trocar a senha e exigir o `JWT_SECRET` por variável de ambiente. | Marcos Júnior |
+| R09 | **Divergência de contrato entre front-end e back-end:** o modelo e as rotas do projeto mudaram sem contrato escrito; entre os PRs #107 e #109 o formulário ficou incompatível com a API. | Média / Médio | Média | Documentar o contrato (campos, rotas e erros) e avisar o front-end a cada mudança de modelo. | Gabriel Ferreira |
+| R10 | **Padrões de projeto OO sem issue:** o enunciado da entrega 6 prevê padrões justificados e nenhuma issue do milestone os cobre. | Alta / Alto | Alta | Abrir a issue, escolher os padrões a partir de problemas reais do código e documentar com ADR. | Bernardo Vieira |
+| R11 | **Vulnerabilidade em dependência:** o `npm audit` acusa 1 alta em `brace-expansion` (só ferramentas de desenvolvimento). | Baixa / Baixo | Baixa | `npm audit fix` em issue pequena, com build e testes antes do merge. | Gabriel Ferreira |
 
 ### 4.3 Riscos críticos agora
 
@@ -143,7 +143,7 @@ Mesmos critérios das seções 2.1 e 2.2. Os responsáveis foram mantidos; os ma
 
 | ID | Risco | Probabilidade / Impacto | Prioridade | Mitigação | Responsável |
 |----|-------|:---:|:---:|-----------|-------------|
-| R12 | **Dados de exemplo na vitrine:** o `docker-compose.yml` liga `APP_SEED_PROJETOS_ENABLED`, que cria projetos fictícios quando o banco está vazio (`ListagensDataInitializer`). | Média / Médio | Média | Deixar o seed desligado por padrão e ligar só em desenvolvimento ou demonstração. | A definir |
+| R12 | **Dados de exemplo na vitrine:** o `docker-compose.yml` liga `APP_SEED_PROJETOS_ENABLED`, que cria projetos fictícios quando o banco está vazio (`ListagensDataInitializer`). | Média / Médio | Média | Deixar o seed desligado por padrão e ligar só em desenvolvimento ou demonstração. | Pedro Valete |
 
 ## 6. Revisão dos riscos na Sprint 4 (11/11/2026)
 
@@ -170,8 +170,8 @@ Mesmos critérios das seções 2.1 e 2.2. Os responsáveis foram mantidos; os ma
 
 | ID | Risco | Probabilidade / Impacto | Prioridade | Mitigação | Responsável |
 |----|-------|:---:|:---:|-----------|-------------|
-| R13 | **Staging não configurado:** as issues #161 a #164 (staging, deploy automatizado, validação e `DEPLOY.md`) foram fechadas como não planejadas em 11/11. Depois, publicou o site e a API no Render e configurou o MongoDB Atlas; não há ambiente separado de staging. | Mitigado em parte / Médio | Média | Manter o ambiente publicado e o local documentados; planejar staging apenas se necessário. Detalhes em [DEPLOY.md](DEPLOY.md) e o histórico da decisão em [ADR-0007](adr/ADR-0007.md). | A definir |
-| R14 | **Pipeline sem todos os checks obrigatórios:** o ruleset da `entrega-*` exige 5 checks; `Docker (Compose)` e os dois builds não são obrigatórios, e a proteção da `main` não pôde ser conferida. | Ativo / Médio | Média | Tornar os checks relevantes obrigatórios nas regras do repositório e conferir a proteção da `main`; depende de permissão administrativa. | A definir |
+| R13 | **Staging não configurado:** as issues #161 a #164 (staging, deploy automatizado, validação e `DEPLOY.md`) foram fechadas como não planejadas em 11/11. Depois, publicou o site e a API no Render e configurou o MongoDB Atlas; não há ambiente separado de staging. | Mitigado em parte / Médio | Média | Manter o ambiente publicado e o local documentados; planejar staging apenas se necessário. Detalhes em [DEPLOY.md](DEPLOY.md) e o histórico da decisão em [ADR-0007](adr/ADR-0007.md). | Marcos Júnior |
+| R14 | **Pipeline sem todos os checks obrigatórios:** o ruleset da `entrega-*` exige 5 checks; `Docker (Compose)` e os dois builds não são obrigatórios, e a proteção da `main` não pôde ser conferida. | Ativo / Médio | Média | Tornar os checks relevantes obrigatórios nas regras do repositório e conferir a proteção da `main`; depende de permissão administrativa. | Pedro Valete |
 
 ## 7. Revisão documental para a Entrega 9 (16/11/2026; atualização em 18/11/2026)
 
@@ -192,3 +192,33 @@ Os responsáveis ainda marcados como “A definir” dependem de decisão da equ
 nenhuma atribuição individual foi inferida nesta revisão documental. R06, R08,
 R12, R13 e R14 devem permanecer no acompanhamento até que haja evidência de
 mitigação ou aceite formal.
+
+## 8. Definição dos responsáveis (30/11/2026)
+
+A avaliação da Entrega 6 (achado A10) apontou riscos sem responsável: R02 e R03 com
+`[Nome do integrante]` e os riscos novos com "A definir". Os responsáveis foram propostos
+por Bernardo Vieira (Scrum Master) a partir do papel de cada integrante e as tabelas acima
+foram atualizadas. A confirmação da equipe fica registrada na revisão do PR desta mudança:
+
+| Risco | Responsável | Motivo |
+|---|---|---|
+| R02 Prazo | Bernardo Vieira | Scrum Master: planejamento e acompanhamento do cronograma |
+| R03 Equipe | Bernardo Vieira | Scrum Master: distribuição de tarefas e comunicação |
+| R08 Credenciais | Marcos Júnior | DevOps/Infra e autor do cadastro e do JWT |
+| R09 Contrato front-end/back-end | Gabriel Ferreira | Front-end, quem consome a API |
+| R10 Padrões de projeto | Bernardo Vieira | Arquiteto de Software |
+| R11 Dependência vulnerável | Gabriel Ferreira | Dependências do front-end |
+| R12 Dados de exemplo | Pedro Valete | DBA |
+| R13 Staging | Marcos Júnior | DevOps/Infra |
+| R14 Checks obrigatórios | Pedro Valete | Configuração do CI |
+
+Correções de registros anteriores:
+
+- **R05 (seção 4.1):** o texto "faltam testes de cadastro e login" valia antes do PR #110.
+  No marco da Entrega 6 já havia testes HTTP de cadastro, login e publicação com banco real.
+- **R10:** mitigado na Sprint 3 (#94 fechada em 23/10, `docs/PADROES-DE-PROJETO.md`,
+  ADRs 0004 a 0007 e reengenharia #131). Fica em monitoramento.
+- **R06:** o servidor passou a validar o tipo real do arquivo pelos primeiros bytes (PNG, JPEG,
+  WEBP, GIF e AVIF) e a gravar o tipo detectado. Falta o backup do volume do MongoDB.
+- **R14:** em 30/11/2026, o ruleset da `entrega-*` exige os 8 checks do CI, incluindo os builds e
+  o Docker (conferido pela API do GitHub). A proteção da `main` segue sem confirmação.
